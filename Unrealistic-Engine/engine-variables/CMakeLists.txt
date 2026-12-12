@@ -1,0 +1,7 @@
+add_library(engine-variables STATIC src/variable_registry.cpp)
+target_include_directories(engine-variables PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(engine-variables PUBLIC engine-core engine_options)
+target_compile_features(engine-variables PUBLIC cxx_std_20)
+engine_set_strict_warnings(engine-variables)
+engine_enable_sanitizers(engine-variables)
+add_library(Engine::Variables ALIAS engine-variables)

@@ -1,0 +1,3 @@
+add_executable(world_demo world_demo.cpp)
+target_link_libraries(world_demo PRIVATE engine-world engine_options)
+engine_set_strict_warnings(world_demo)

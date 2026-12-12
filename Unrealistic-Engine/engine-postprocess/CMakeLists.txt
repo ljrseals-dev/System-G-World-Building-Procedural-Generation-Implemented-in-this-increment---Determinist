@@ -1,0 +1,11 @@
+add_library(engine-postprocess STATIC src/postprocess.cpp)
+target_include_directories(engine-postprocess PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(engine-postprocess SYSTEM PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/legacy/include)
+target_link_libraries(engine-postprocess PUBLIC engine-core engine-renderer engine_options)
+target_compile_features(engine-postprocess PUBLIC cxx_std_20)
+engine_set_strict_warnings(engine-postprocess)
+engine_enable_sanitizers(engine-postprocess)
+add_library(Engine::Postprocess ALIAS engine-postprocess)
+
+set_source_files_properties(post_process.hlsl PROPERTIES HEADER_FILE_ONLY TRUE)
+target_sources(engine-postprocess PRIVATE post_process.hlsl)

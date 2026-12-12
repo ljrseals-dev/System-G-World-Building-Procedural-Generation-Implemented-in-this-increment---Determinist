@@ -1,0 +1,8 @@
+add_library(engine-animation STATIC src/animation.cpp)
+target_include_directories(engine-animation PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(engine-animation SYSTEM PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/legacy/include)
+target_link_libraries(engine-animation PUBLIC engine-core engine-ecs engine_options)
+target_compile_features(engine-animation PUBLIC cxx_std_20)
+engine_set_strict_warnings(engine-animation)
+engine_enable_sanitizers(engine-animation)
+add_library(Engine::Animation ALIAS engine-animation)
